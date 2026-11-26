@@ -129,7 +129,10 @@ export default function ContactForm({ reducedMotion }: { reducedMotion: boolean 
     <section className={styles.contact} id="contact" aria-labelledby="contact-title" data-status={status}>
       <div className={styles.intro}>
         <h2 id="contact-title">Over to you.</h2>
-        <p>An idea, a question, or something worth building.</p>
+        <p>
+          An idea, a question, or something worth building.
+          <span className={styles.credit}>For creative projects, I work with <a className="company-link" href="https://ncaremd.com/studio">nCare Studio</a>.</span>
+        </p>
         <Signature reducedMotion={reducedMotion} />
       </div>
       {status === "success" ? (
