@@ -1,0 +1,46 @@
+.atelier {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 780px;
+  min-width: 0;
+  aspect-ratio: 1.9;
+  align-self: center;
+  justify-self: center;
+  pointer-events: none;
+}
+
+.art, .poster, .bareProof {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.poster,.bareProof {object-fit: contain}
+.bareProof {visibility:hidden}
+.atelier[data-lifted="true"]:not([data-ready="true"]) .poster {visibility:hidden}
+.atelier[data-lifted="true"]:not([data-ready="true"]) .bareProof {visibility:visible}
+.art {visibility:hidden}
+.origin {
+  position:absolute;
+  top:44.9%;
+  left:55.55%;
+  height:54.55%;
+  aspect-ratio:1;
+  transform:translate(-50%, -50%);
+  visibility:hidden;
+}
+
+.atelier[data-ready="true"] .art {visibility: visible}
+.atelier[data-ready="true"] .poster {visibility:hidden}
+
+@media (max-width: 680px) {
+  .atelier {max-width: 450px; aspect-ratio: 2.03}
+  .origin {left:55.2%}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art {display: none}
+  .atelier[data-ready="true"] .poster {visibility:visible}
+}

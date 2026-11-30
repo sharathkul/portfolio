@@ -2,15 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import ThreadOrb from "./ThreadOrb";
+import { signaturePath as signature } from "./signaturePath";
 import styles from "./Signature.module.css";
-
-const signature = [
-  "M70 18 C57 16 43 21 36 30 C26 44 39 47 50 49",
-  "C65 52 69 59 58 68 C48 77 28 82 22 75 C17 68 24 58 36 57",
-  "C52 55 69 61 81 52 C91 45 101 28 98 25 C93 21 83 53 76 74",
-  "C80 64 86 55 94 49 C101 42 111 35 119 30 C126 26 130 26 124 32",
-  "C117 40 103 47 94 49 C103 46 108 59 115 65 C128 75 143 62 160 62",
-].join(" ");
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (t: number) => t * t * (3 - 2 * t);

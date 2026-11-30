@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Pause, Play } from "lucide-react";
 import JourneyMap from "./components/JourneyMap";
 import StoryArt from "./components/StoryArt";
 import StoryThread from "./components/StoryThread";
@@ -9,12 +9,14 @@ import SceneMotion from "./components/SceneMotion";
 import HeroProfile from "./components/HeroProfile";
 import ContactForm from "./components/ContactForm";
 import BrandAtmosphere from "./components/BrandAtmosphere";
+import CreativeWork from "./components/CreativeWork";
 
 const chapters = [
   { id: "start", label: "Profile" },
   { id: "operations", label: "The problem" },
   { id: "building", label: "Building" },
   { id: "clients", label: "In practice" },
+  { id: "websites-motion", label: "Websites & motion" },
   { id: "journey", label: "Background" },
 ];
 
@@ -102,7 +104,12 @@ export default function Home() {
       <a className="skip-link" href="#operations">Skip to my work</a>
       <header className="story-header">
         <a className="signature" href="#start">Sharath Kulkarni</a>
-        <a className="header-contact" href="#contact">Get in touch</a>
+        <nav className="header-links" aria-label="Portfolio links">
+          <a className="creative-bookmark" href="#websites-motion" aria-current={chapters[active].id === "websites-motion" ? "location" : undefined}>Websites &amp; motion</a>
+          <a className="header-contact" href="#contact">
+            <span>Get in touch</span><MessageCircle size={18} aria-hidden="true" />
+          </a>
+        </nav>
         <button type="button" className="motion-control"
           aria-label={reducedMotion ? "Turn motion on" : "Pause motion"}
           title={reducedMotion ? "Turn motion on" : "Pause motion"}
@@ -142,6 +149,7 @@ export default function Home() {
           </div>
           <StoryArt chapter="clients" reducedMotion={reducedMotion} />
         </section>
+        <CreativeWork reducedMotion={reducedMotion} />
         <section className="story-part journey-part" id="journey" aria-labelledby="journey-title">
           <div className="journey-intro">
             <h2 id="journey-title">How the pieces came together.</h2>

@@ -1,0 +1,16 @@
+.lens {
+  position:fixed;
+  z-index:5;
+  left:0;
+  top:0;
+  width:100px;
+  height:100px;
+  margin:0;
+  pointer-events:none;
+  user-select:none;
+  visibility:hidden;
+  filter:drop-shadow(0 3px 3px #18294b36);
+}
+@media (prefers-reduced-motion:reduce), (max-height:599px), print {
+  .lens {display:none}
+}

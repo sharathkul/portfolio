@@ -29,6 +29,8 @@ export default function StoryThread({ reducedMotion }: { reducedMotion: boolean 
     if (!host || !story || !layer || !orb || !map || !signature) return;
     const art = Array.from(story.querySelectorAll<HTMLElement>("[data-story-art]"));
     const segments = Array.from(host.querySelectorAll<SVGGElement>("[data-thread-outside]"));
+    const portfolioPort = story.querySelector<HTMLElement>('[data-creative-port="portfolio"]');
+    const portfolioTrack = host.querySelector<SVGGElement>('[data-thread-creative="portfolio"]');
     const plates = new Map<HTMLElement, ReturnType<typeof measurePlate>>();
     let strokes: ReturnType<typeof inkTrack>[] = [];
     type Stroke = ReturnType<typeof inkTrack>;
@@ -55,8 +57,7 @@ export default function StoryThread({ reducedMotion }: { reducedMotion: boolean 
       const scroll = Math.max(0, window.scrollY - storyTop);
       const focus = viewportHeight * .54;
       const replay = mechanisms.find(({ element, key, stroke }) => stroke && element.dataset[key + "Replay"] !== undefined);
-      const readingMarker = scroll + focus + (originY - focus) * Math.max(0, 1 - scroll / (viewportHeight * .8));
-      let marker = readingMarker;
+      let marker = scroll + focus + (originY - focus) * Math.max(0, 1 - scroll / (viewportHeight * .8));
       if (!paused.current && replay?.stroke) {
         const { element, key, stroke } = replay;
         marker = stroke.start + (stroke.end - stroke.start) * Number(element.dataset[key + "Replay"]);
@@ -129,8 +130,8 @@ export default function StoryThread({ reducedMotion }: { reducedMotion: boolean 
         d += ` L${rail} ${y - 20} C${rail} ${y + 36} ${next} ${y - 36} ${next} ${y + 20}`;
         rail = next;
       }
-      function finishOutside(index: number, end: number) {
-        const paths = segments[index].querySelectorAll("path");
+      function finishOutside(segment: SVGGElement, end: number) {
+        const paths = segment.querySelectorAll("path");
         paths.forEach(path => path.setAttribute("d", d));
         strokes.push(inkTrack(paths[1], startY, end, 0, 0, true));
       }
@@ -164,7 +165,7 @@ export default function StoryThread({ reducedMotion }: { reducedMotion: boolean 
         }
         const corner = Math.min(Math.abs(edge - rail) * .65, mobile ? 24 : 65);
         d += ` L${rail} ${entryY - corner} Q${rail} ${entryY} ${edge} ${entryY}`;
-        finishOutside(index, start);
+        finishOutside(segments[index], start);
         const stroke = inkTrack(plate.ink, start, end, x, y, false, plate.fraction);
         mechanism.stroke = stroke;
         cues.set(stroke, mechanism);
@@ -174,7 +175,23 @@ export default function StoryThread({ reducedMotion }: { reducedMotion: boolean 
         startY = end;
         previousBottom = element.closest("section")!.getBoundingClientRect().bottom - bounds.top;
       }
+      // The practice folder releases onto the right. Cross in its lower
+      // margin, then follow the creative work down the left to the journey map.
       switchRail(left);
+      if (portfolioPort && portfolioTrack) {
+        const rect = portfolioPort.getBoundingClientRect();
+        const x = rect.left + rect.width / 2 - bounds.left;
+        const y = rect.top + rect.height / 2 - bounds.top;
+        const reach = x - rail;
+        const turn = Math.min(12, Math.abs(reach) / 3);
+        // Stay in the gutter while the carousel turns, then visit its exit link.
+        d += ` V${y - 2 * turn} Q${rail} ${y - turn} ${rail + reach * .3} ${y - turn}`;
+        d += ` C${rail + reach * .6} ${y - turn} ${x} ${y - turn} ${x} ${y}`;
+        finishOutside(portfolioTrack, y);
+        startY = y;
+        d = `M${x} ${y} C${x} ${y + turn} ${rail + reach * .6} ${y + turn} ${rail + reach * .3} ${y + turn}`;
+        d += ` Q${rail} ${y + turn} ${rail} ${y + 2 * turn}`;
+      }
       const mapEntryX = entry.left - bounds.left + entry.width / 2;
       const mapEntryY = entry.top - bounds.top + entry.height / 2;
       d += ` L${rail} ${mapEntryY - 28} Q${rail} ${mapEntryY} ${mapEntryX} ${mapEntryY}`;
@@ -186,7 +203,7 @@ export default function StoryThread({ reducedMotion }: { reducedMotion: boolean 
       const span = Math.min(176, viewportHeight * .23);
       const reserved = Math.min(span * 1.45, (lastMarker - mapStart) * .46);
       mapEnd = Math.max(mapStart + 1, Math.min(mapBox.bottom - bounds.top - mapBox.height * .09, lastMarker - reserved));
-      finishOutside(3, mapStart);
+      finishOutside(segments[3], mapStart);
 
       const mapExitX = exit.left - bounds.left + exit.width / 2;
       const mapExitY = exit.top - bounds.top + exit.height / 2;
@@ -201,7 +218,7 @@ export default function StoryThread({ reducedMotion }: { reducedMotion: boolean 
       d += ` V${endY - lowerBend} Q${outer} ${endY} ${outer - lowerBend} ${endY} H${endX}`;
       signEnd = Math.max(mapEnd + 2, Math.min(lastMarker - 1, endY + span * .52));
       signStart = Math.max(mapEnd + (signEnd - mapEnd) * .3, signEnd - span);
-      finishOutside(4, signStart);
+      finishOutside(segments[4], signStart);
       host.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
       layer.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
       host.style.opacity = "1";
@@ -220,7 +237,7 @@ export default function StoryThread({ reducedMotion }: { reducedMotion: boolean 
     });
     const observer = new ResizeObserver(scheduleMeasure);
     observer.observe(story);
-    story.querySelectorAll("[data-story-art], [data-plate-drawing], .story-part, .portrait-composition, .introduction-copy, [data-journey-map], #contact, [data-signature]")
+    story.querySelectorAll("[data-story-art], [data-plate-drawing], .story-part, .portrait-composition, .introduction-copy, [data-journey-map], #contact, [data-signature], #websites-motion, [data-creative-port]")
       .forEach(element => observer.observe(element));
     window.addEventListener("resize", scheduleMeasure, { passive: true });
     window.addEventListener("scroll", request, { passive: true });
@@ -251,6 +268,10 @@ export default function StoryThread({ reducedMotion }: { reducedMotion: boolean 
           <path className="story-thread-base" />
           <path className="story-thread-drawn" />
         </g>)}
+        <g data-thread-creative="portfolio">
+          <path className="story-thread-base" />
+          <path className="story-thread-drawn" />
+        </g>
       </svg>
       <svg ref={orbLayer} className="story-thread-orb-layer" fill="none" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <ThreadOrb />

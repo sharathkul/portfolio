@@ -1,0 +1,58 @@
+.exhibition {
+  position: relative;
+  isolation: isolate;
+  --step-size: clamp(265px, 46svh, 460px);
+  color: var(--stage-ink);
+}
+.stage { position: relative; isolation: isolate; }
+.light {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 39% at var(--lamp-x, 50%) 44%, #9cbad63b, transparent 92%),
+    radial-gradient(ellipse 52% 13% at 50% 70%, #4f70981c, transparent);
+  opacity:calc(.3 + .7 * var(--studio-exposure,0));
+}
+.registration {display:none}
+.exhibition[data-exhibit-mode="guided"] .registration {
+  --art-width:min(59vw,90svh,1060px);
+  display:block;position:absolute;pointer-events:none;
+  left:calc(50% - var(--art-width) * .48);
+  top:calc(var(--exhibit-axis) - var(--art-width) * .3 - 9px);
+}
+
+.exhibition[data-exhibit-mode="guided"] { height: calc(100svh + var(--step-size) * var(--last-stop)); }
+.exhibition[data-exhibit-mode="guided"] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.filmMark { position: absolute; top: calc(var(--step-size) * var(--video-stop)); left: 0; }
+.skip { position:absolute; left:5%; bottom:22px; z-index:2; padding:10px 15px; background:#f4f2ec; color:#202a3b; }
+.skip:not(:focus) { clip-path:inset(50%); width:1px; height:1px; overflow:hidden; padding:0; }
+.exhibition[data-exhibit-mode="guided"] :is(.web,.film) {
+  position: absolute;
+  inset: 0;
+}
+.exhibition[data-exhibit-mode="guided"][data-chapter="websites"] .web,
+.exhibition[data-exhibit-mode="guided"][data-chapter="motion"] .film {z-index:1}
+.exhibition[data-exhibit-mode="guided"] .web [data-exhibit-copy] {opacity:var(--web-type)}
+.exhibition[data-exhibit-mode="guided"] .film [data-exhibit-copy] {
+  opacity:calc(var(--motion-type) * max(0,1 - var(--departure,0) * 3.2));
+}
+.exhibition[data-print-released="true"] [data-slide="pleat"] {visibility:hidden!important}
+.exhibition[data-exhibit-mode="flow"] .light {display:none}
+.exhibition [inert] { pointer-events: none; }
+@media(max-width:1000px) {
+  .exhibition[data-exhibit-mode="guided"] .registration {--art-width:min(76vw,90svh)}
+}
+@media(max-width:600px) {
+  .exhibition[data-exhibit-mode="guided"] .registration {--art-width:min(85vw,90svh)}
+}
+@media print {
+  .exhibition { height: auto !important; }
+  .stage { height: auto !important; position: relative !important; }
+}

@@ -1,0 +1,212 @@
+.gallery, .staticGallery {
+  --gutter: max(5vw, calc((100vw - 1480px) / 2));
+  --type-light: var(--stage-ink, #f5f1e7);
+  --type-muted: var(--stage-muted, #c1ccda);
+  color: var(--type-light);
+  width: 100%;
+}
+.gallery {
+  --plate-width: min(59vw, 90svh, 1060px);
+  --pitch: calc(var(--plate-width) * .79);
+  --depth-scale: calc(var(--plate-width) * .62);
+  --centerline: var(--exhibit-axis, 44%);
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  overflow: clip;
+}
+.heading {
+  position: absolute;
+  inset: clamp(18px, 6svh, 64px) var(--gutter) auto;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.heading h2, .staticGallery h2 {
+  margin: 0;
+  font: 500 clamp(35px, 4.6vw, 72px)/1.02 var(--font-display), sans-serif;
+  letter-spacing: -.055em;
+}
+.controls {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  padding: 0;
+  color: var(--type-light);
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 50%;
+  background: transparent;
+}
+.controls button:disabled { opacity: .32; cursor: default; }
+.controls button:enabled:hover { background: #a4b7d124; }
+.controls button:focus-visible, .caption a:focus-visible, .staticList a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.count {
+  margin-right: 12px;
+  font: 450 15px/1 var(--font-body), sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--type-muted);
+}
+.count span { padding-inline: .18em; opacity: .75; }
+.viewport {
+  position: absolute;
+  inset: 0;
+}
+.viewport:focus-visible { outline: 1px solid currentColor; outline-offset: -5px; }
+.arc {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: clamp(530px, 88vw, 1330px);
+  perspective-origin: 50% var(--centerline);
+}
+.plate {
+  position: absolute;
+  top: var(--centerline);
+  left: 50%;
+  width: var(--plate-width);
+  aspect-ratio: 1280 / 760;
+  margin: 0;
+  padding: 0;
+  opacity: var(--visibility);
+  transform-style: preserve-3d;
+  transform-origin: center;
+  transform:
+    translate(-50%, -50%)
+    translate3d(calc(var(--pitch) * var(--offset)), calc(var(--depth) * 3.5svh), calc(var(--depth) * var(--depth-scale)))
+    rotateY(var(--yaw)) rotateZ(var(--lean)) scale(var(--size));
+}
+.plate::after {
+  content: "";
+  position: absolute;
+  top: 102%;
+  left: 7%;
+  width: 86%;
+  height: 7%;
+  background: radial-gradient(ellipse, #07122158, #0a182a28 43%, transparent 71%);
+  transform: translateZ(-14px);
+  filter: blur(3px);
+  pointer-events: none;
+}
+.surface {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translateZ(2px);
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.screen {
+  display: block;
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  background: #9ca9b2;
+  box-shadow: 0 1px 1px #0c192b35, 0 6px 14px -6px #12202c54;
+}
+/* A thin side face becomes visible only as a print turns away from the viewer. */
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--edge-x,100%);
+  width: 4px;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+  background: linear-gradient(#9aa8b0,#556979);
+}
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--shade-side,to right), #182338a3, #142033f5);
+  opacity: var(--shade,0);
+  transform: translateZ(1px);
+  pointer-events: none;
+}
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateZ(.5px);
+  border-radius: 1px;
+}
+.caption {
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--centerline) + var(--plate-width) * .297 + clamp(21px, 4svh, 40px)) var(--gutter) auto;
+  text-align: center;
+  pointer-events: none;
+}
+.captionCopy h3, .staticList h3 {
+  margin: 0;
+  font: 500 clamp(31px, 3.1vw, 49px)/1.05 var(--font-display), sans-serif;
+  letter-spacing: -.045em;
+}
+.captionCopy p, .staticList p {
+  margin: .44em 0 0;
+  color: var(--type-muted);
+  font: 400 clamp(15px, 1.12vw, 18px)/1.45 var(--font-body), sans-serif;
+  text-wrap: pretty;
+}
+.caption a {
+  pointer-events: auto;
+  margin-top: 3px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--type-light);
+  white-space: nowrap;
+  text-underline-offset: .24em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+.caption a:hover { text-decoration-color: currentColor; }
+
+.staticGallery { padding: clamp(45px, 6vw, 88px) var(--gutter); box-sizing: border-box; }
+.staticList {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  list-style: none;
+  padding: 0;
+  margin: clamp(25px, 3.5vw, 60px) 0 0;
+  gap: clamp(32px, 4vw, 70px) clamp(24px, 4vw, 65px);
+}
+.staticList a { color: inherit; display: block; text-decoration: none; }
+.staticTitle { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; }
+.staticList a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .13em; }
+
+@media (max-width: 1000px) {
+  .gallery { --plate-width: min(76vw, 90svh); }
+}
+@media (max-width: 600px) {
+  .gallery, .staticGallery { --gutter: 19px; }
+  .gallery { --plate-width: min(85vw, 90svh); --pitch: calc(var(--plate-width) * .76); }
+  .heading h2 { font-size: clamp(26px, 6.35vw, 45px); }
+  .controls { gap: 4px; }
+  .controls button { width: 38px; height: 44px; border: 0; border-radius: 0; }
+  .count { margin-right: 2px; font-size: 13px; }
+  .caption { max-width: 38ch; margin-inline: auto; }
+  .captionCopy h3 { font-size: clamp(29px, 6.2vw, 42px); }
+  .captionCopy p { font-size: 15px; margin-top: 7px; }
+  .caption a { margin: 4px 0 0; font-size: 14px; }
+  .staticList { grid-template-columns: minmax(0, 1fr); }
+}
