@@ -87,7 +87,7 @@ function tracedRoute(mobile: boolean, explored: number | null) {
 
 const scopes = [
   { title: "People", detail: "Care & operations", desktop: { x: 765, y: 251 }, mobile: { x: 55, y: 470 } },
-  { title: "Product", detail: "Internal platform", desktop: { x: 905, y: 269 }, mobile: { x: 175, y: 470 } },
+  { title: "Product", detail: "Hemi platform", desktop: { x: 905, y: 269 }, mobile: { x: 175, y: 470 } },
   { title: "Delivery", detail: "Care & clients", desktop: { x: 1030, y: 245 }, mobile: { x: 295, y: 470 } },
 ];
 

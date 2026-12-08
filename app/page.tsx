@@ -128,14 +128,14 @@ export default function Home() {
           <StoryArt chapter="operations" reducedMotion={reducedMotion} />
           <div className="scene-copy">
             <p>Patient information, follow-up and billing often live in separate systems. People end up doing the connecting. Work gets repeated, priorities get buried and a practice can lose revenue without a clear view of why.</p>
-            <p>Healthcare analytics was the starting point. Reporting made the gaps visible; getting closer to operations showed what it would take to close them. At <Company href="https://ncaremd.com/">nCare</Company>, I now oversee operations and the engineering team building our internal tools.</p>
+            <p>Healthcare analytics was the starting point. Reporting made the gaps visible; getting closer to operations showed what it would take to close them. At <Company href="https://ncaremd.com/">nCare</Company>, I now oversee operations and lead the engineering team behind Hemi.</p>
           </div>
         </section>
         <section className="story-part story-left building-part" id="building" aria-labelledby="building-title">
           <StoryArt chapter="building" />
           <div className="scene-copy">
             <h2 id="building-title">Turning operational problems into software.</h2>
-            <p>We built an internal platform for care and practice operations, with desktop and mobile tools. The roadmap grows out of the work: information teams need, decisions they make and handoffs that slow them down.</p>
+            <p>We first built Hemi for our own care and operations teams. Today we offer the platform to other medical practices, with tools for desktop and mobile. The roadmap grows out of the work: information teams need, decisions they make and handoffs that slow them down.</p>
             <p>Engineering stays close to the people using it. Daily use reveals the awkward steps a specification can miss. That feedback guides the next iteration, including where AI and automation could remove repetitive work and where a person still needs to make the call.</p>
           </div>
         </section>

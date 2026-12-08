@@ -45,7 +45,7 @@ export const videos: MotionProject[] = [
   {
     slug: "hemi", name: "Meet Hemi", format: "Product explainer", runtime: "0:50",
     cover: "hemi-closeup.webp", captions: "/studio-media/hemi-captions.vtt",
-    description: "One line follows a referral through nCare’s internal platform, from arrival to billing.",
+    description: "Follow a referral from intake to billing in Hemi, nCare’s platform for medical practices.",
   },
   {
     slug: "kidney-education", name: "What Your Kidneys Do", format: "Patient education · Review cut", runtime: "1:42",
